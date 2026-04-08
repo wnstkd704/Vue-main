@@ -4,20 +4,21 @@
 
     <p>{{ message }}</p>
 
-    <Directive/>
+    <Directive2/>
 
   </div>
 </template>
 
 <script>
-  import Directive from './components/Directive1.vue';
+  //import Directive1 from './components/Directive1.vue';
+  import Directive2 from './components/Directive2.vue';
   
   export default {
     name: 'App',
     components: {
-      //Directive: Directive
+      Directive2: Directive
       // 프로퍼티랑 변수명이 같을떄 생략 가능
-      Directive
+      // Directive
     },
     data() {
 
