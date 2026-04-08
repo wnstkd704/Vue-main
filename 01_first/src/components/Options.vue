@@ -75,9 +75,25 @@
             // y(newValue, oldValue) {
             //     this.sub = this.x - newValue;
             // }
-            values(newValue, oldValue) {
-                this.sub = newValue.x - newValue.y;
+            values: {
+                // 관찰 속성에 등록하던 함수를 handler 함수로 등록한다.
+                // handler: function(newValue, oldValue) {
+                handler(newValue, oldValue) {
+                    this.sub = newValue.x - newValue.y;
+                },
+                // 객체 내부의 값이 변경될 떄 handler 함수가 실행되도록 지정하는 속성이다.
+                deep: true
             }
+        },
+        // 생명주기 관련 메소드
+        created() {
+            console.log("created() - 호출");
+        },
+        mounted () {
+            console.log("mounted() - 호출");
+        },
+        updated () {
+            console.log("updated() - 호출");
         },
     }
 </script>
