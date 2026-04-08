@@ -29,6 +29,18 @@
         <a @contextmenu="(event) => event.preventDefault()" href="https://www.naver.com">네이버로</a>
         -->
         <a @contextmenu.prevent @click="confirmNaver" href="https://www.naver.com">네이버로</a>
+    
+        <h4>3) 이벤트 전파</h4>
+        
+        <div id="outer" @click="outerClick">
+            <div id="inner" @click.stop="innerClick"></div>
+        </div>
+    
+    
+    
+    
+        <br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    
     </div>
 </template>
 
@@ -70,11 +82,40 @@
                 if (!confirm('정말로 이동하시겠습니까?')) {
                     event.preventDefalt();
                 }
+            },
+            outerClick(event) {
+                alert('outerClick() 호출');
+                console.log(event.target);
+                // 1: 이벤트 포착 단계
+                // 2: 이벤트 발생 단뎨
+                // 3: 버블링 단계
+                console.log(event.eventPhase);
+            },
+            innerClick(event) {
+                alert('innerClick() 호출');
+                console.log(event.target);
+                // 상위 요소로 이벤트 전차를 막는메소드이다.
+                //event.stopPropagation();
             }
         }
     }
 </script>
 
 <style scoped>
+    #outer {
+        width: 200px;
+        height: 200px;
+        border: 1px solid;
+        padding: 10px;
+    }
+
+    #inner {
+        width: 100px;
+        height: 100px;
+        border: 1px solid;
+        padding: 10px;
+        background-color: yellow;
+
+    }
 
 </style>
