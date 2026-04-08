@@ -5,7 +5,8 @@
     <p>{{ message }}</p>
 
     <!-- <Directive/> -->
-    <Options/>
+    <!-- <Options/> -->
+    <Events/>
 
   </div>
 </template>
@@ -14,12 +15,14 @@
   // import Directive from './components/Directive1.vue';
   import Directive from './components/Directive2.vue';
   import Options from './components/Options.vue';
+  import Events from './components/Events.vue';
 
   export default {
     name: 'App',
     components: {
       Directive, // Directive: Directive
-      Options // Options: Options
+      Options, // Options: Options
+      Events  // Events: Events
     },
     data() {
 
