@@ -23,6 +23,12 @@
             잔액은 <span v-text="balance"></span>만원 입니다.
         </p>
 
+        <h4>2) 기본 이벤트</h4>
+
+        <!--
+        <a @contextmenu="(event) => event.preventDefault()" href="https://www.naver.com">네이버로</a>
+        -->
+        <a @contextmenu.prevent @click="confirmNaver" href="https://www.naver.com">네이버로</a>
     </div>
 </template>
 
@@ -58,6 +64,11 @@
                     alert('잔액보다 많은 금액은 출금할 수 없습니다.');
                 } else {
                     this.balance -= price;
+                }
+            },
+            confirmNaver(event) {
+                if (!confirm('정말로 이동하시겠습니까?')) {
+                    event.preventDefalt();
                 }
             }
         }
