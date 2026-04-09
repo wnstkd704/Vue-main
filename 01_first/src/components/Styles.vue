@@ -8,6 +8,13 @@
             @mouseover="overEvent"
             @mouseout="outEvent"></div>
     
+        <h4>2) CSS 클래스 바인딩</h4>
+        <label>
+            <input type="checkbox" v-model="btnStyle.btnBackgroundColor">배경색 적용
+        </label>
+
+        <button class="btnTextColor" :class="btnStyle">버튼 클릭</button>
+
     </div>
 </template>
 
@@ -20,6 +27,9 @@
                     backgroundColor: 'orange',
                     width: '200px',
                     height: '200px'
+                },
+                btnStyle: {
+                    btnBackgroundColor: true
                 }
             }
         },
@@ -36,5 +46,11 @@
 </script>
 
 <style scoped>
+    .btnTestColor {
+        color: blueviolet;
+    }
 
+    .btnBackgroundColor {
+        background-color: deepskyblue;
+    }
 </style>
