@@ -6,7 +6,8 @@
 
     <!-- <Directive/> -->
     <!-- <Options/> -->
-    <Events/>
+    <!-- <Events/> -->
+    <Styles/>
 
   </div>
 </template>
@@ -16,13 +17,15 @@
   import Directive from './components/Directive2.vue';
   import Options from './components/Options.vue';
   import Events from './components/Events.vue';
+  import Styles from './components/Styles.vue';
 
   export default {
     name: 'App',
     components: {
       Directive, // Directive: Directive
       Options, // Options: Options
-      Events  // Events: Events
+      Events, // Events: Events
+      Styles // Styles: Styles
     },
     data() {
 
